@@ -1,0 +1,11 @@
+[
+    {
+        "email_id": "EMAIL-001",
+        "content": "Hi, I'm David from Ocean Travel.\n\nWe are interested in developing an AI chatbot to handle customer inquiries.\n\nCould you provide more information about your services?\n\nBest regards,\nDavid"
+    },
+    null,
+    {
+        "email_id": "EMAIL-002",
+        "content": "Hello,\n\nMy name is Sarah from BlueSky Consulting.\nWe are looking for an automated invoice processing solution with a budget of $5,000 to $8,000.\n\nBest regards,\nSarah"
+    }
+]

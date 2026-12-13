@@ -1,0 +1,27 @@
+[
+    {
+        "email_id": "EMAIL-001",
+        "status": "success",
+        "data": {
+            "name": "David",
+            "company": "Ocean Travel",
+            "budget_range": null,
+            "service": "AI chatbot"
+        }
+    },
+    {
+        "email_id": null,
+        "status": "failed",
+        "data": null
+    },
+    {
+        "email_id": "EMAIL-002",
+        "status": "success",
+        "data": {
+            "name": "Sarah",
+            "company": "BlueSky Consulting",
+            "budget_range": "$5,000 to $8,000",
+            "service": "automated invoice processing solution"
+        }
+    }
+]
