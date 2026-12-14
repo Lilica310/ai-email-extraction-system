@@ -1,0 +1,16 @@
+{
+    "total_records": 2,
+    "correct_records": 1,
+    "record_accuracy": 0.5,
+    "total_fields": 8,
+    "correct_fields": 7,
+    "field_accuracy": 0.875,
+    "errors": [
+        {
+            "email_id": "EMAIL-001",
+            "field": "name",
+            "expected": "David",
+            "predicted": "Davi"
+        }
+    ]
+}

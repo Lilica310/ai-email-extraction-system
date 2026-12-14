@@ -37,6 +37,7 @@ total_fields = 0
 correct_fields = 0
 total_records = 0
 correct_records = 0
+errors = []
 
 
 for email_id in ground_truth_map:
@@ -61,13 +62,36 @@ for email_id in ground_truth_map:
             correct_fields +=1
             record_correct_fields += 1
 
+        else:
+            error = {
+                "email_id": email_id,
+                "field": field,
+                "expected": expected[field],
+                "predicted": predicted[field]
+            }
+            errors.append(error)
+
+
+
 
     if record_correct_fields == len(expected):
         correct_records +=1
 
 
-print(total_fields)
-print(correct_fields)
-print(f"Field-level accuracy: {correct_fields / total_fields:.2%}")
-print(f"Record-level accuracy: {correct_records / total_records:.2%}")
+field_accuracy = correct_fields / total_fields
+record_accuracy = correct_records / total_records
             
+report = {
+    "total_records": total_records,
+    "correct_records": correct_records,
+    "record_accuracy": record_accuracy,
+    "total_fields": total_fields,
+    "correct_fields": correct_fields,
+    "field_accuracy": field_accuracy,
+    "errors": errors
+}
+
+with open("evaluation_report.json","w",encoding="utf-8") as file:
+    json.dump(report,file,ensure_ascii=False, indent=4)
+
+print("Exported information successfully.")
