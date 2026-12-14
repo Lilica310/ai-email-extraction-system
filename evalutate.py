@@ -35,15 +35,19 @@ for record in predictions:
 
 total_fields = 0
 correct_fields = 0
+total_records = 0
+correct_records = 0
 
 
 for email_id in ground_truth_map:
     expected = ground_truth_map[email_id]
     total_fields += len(expected)
 
+    total_records += 1
+    record_correct_fields = 0
+
     #check if the email exists in prediction
     if email_id not in prediction_map:
-     
         continue
 
     if prediction_map[email_id]["status"] == "failed":
@@ -55,9 +59,15 @@ for email_id in ground_truth_map:
     for field in expected:
         if expected[field] == predicted[field]:
             correct_fields +=1
+            record_correct_fields += 1
+
+
+    if record_correct_fields == len(expected):
+        correct_records +=1
 
 
 print(total_fields)
 print(correct_fields)
 print(f"Field-level accuracy: {correct_fields / total_fields:.2%}")
+print(f"Record-level accuracy: {correct_records / total_records:.2%}")
             
