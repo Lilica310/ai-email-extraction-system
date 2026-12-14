@@ -47,13 +47,25 @@ for email_id in ground_truth_map:
     total_records += 1
     record_correct_fields = 0
 
+
     #check if the email exists in prediction
     if email_id not in prediction_map:
+        errors.append(
+            {
+                "email_id": email_id,
+                "error_type": "missing_prediction"
+            }
+        )
         continue
 
     if prediction_map[email_id]["status"] == "failed":
+        errors.append(
+                    {
+                        "email_id": email_id,
+                        "error_type": "failed_prediction"
+                    }
+                )
         continue
-
     
     predicted = prediction_map[email_id]["data"]
 
@@ -61,6 +73,8 @@ for email_id in ground_truth_map:
         if expected[field] == predicted[field]:
             correct_fields +=1
             record_correct_fields += 1
+            
+
 
         else:
             error = {
