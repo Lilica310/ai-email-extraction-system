@@ -76,14 +76,16 @@ def extract_email(customer_email):
     for attempt in range(1, max_attempts + 1):
         logging.info(f"Attempt {attempt} of {max_attempts}...")
         try:
+            # Send the HTTP request to Ollama
             response = requests.post(url, json=payload, timeout=120)
+
+            #Raise an exception if the HTTP request fails
             response.raise_for_status()
 
+             # Parse the outer API response into a Python dictionary
             result = response.json()
-            #print(result["response"])
-
-            #result["response"] = "hello"
-            
+    
+            # Parse the LLM-generated JSON string into a Python dictionary 
             extracted_data = json.loads(result["response"])
 
             #if attempt == 1:
@@ -93,6 +95,8 @@ def extract_email(customer_email):
 
             logging.info("Data is valid.")
             logging.info("Email extraction successful.")
+            
+            # Return the structured judgment 
             return extracted_data
 
         except ValidationError as e:
