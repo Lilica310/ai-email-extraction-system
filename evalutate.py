@@ -1,4 +1,6 @@
 import json
+from semantic_evaluation import semantic_evaluate
+import requests
 
 with open("results.json","r",encoding="utf-8") as file_1:
     predictions = json.load(file_1)
@@ -39,6 +41,7 @@ total_fields = 0
 correct_fields = 0
 total_records = 0
 correct_records = 0
+semantic_correct_fields = 0
 errors = []
 
 
@@ -85,22 +88,52 @@ for email_id in ground_truth_map:
         if expected_normalize == predicted_normalize:
             correct_fields +=1 # Count correct fields across the entire dataset
             record_correct_fields += 1 # Count correct fields within the current email
+            semantic_correct_fields += 1
             
         else:
             error = {
                 "email_id": email_id,
-                "error_type": "field_mismatch",
+                "error_type": ["field_mismatch"],
                 "field": field,
                 "expected": expected[field],
                 "predicted": predicted[field]
             }
+            
+            case = {
+                "expected": expected[field],
+                "predicted": predicted[field]
+            }
+            
+            if (
+                field == "service"
+                and isinstance(expected[field],str)
+                and isinstance(predicted[field],str)
+                and expected[field].strip()
+                and predicted[field].strip()
+            ):
+                try:
+                    judge = semantic_evaluate(case)
+
+                    if judge['equivalent'] == True:
+                        semantic_correct_fields += 1
+
+                except (
+                    requests.exceptions.RequestException,
+                    json.JSONDecodeError,
+                    KeyError
+                ) as e:
+                    error["error_type"].append("semantic_evaluation_failed")
+                    error["message"] = str(e)
+                                
             errors.append(error)
 
     if record_correct_fields == len(expected):
         correct_records +=1
 
+#Calculation xP 
 field_accuracy = correct_fields / total_fields
 record_accuracy = correct_records / total_records
+semantic_field_accuracy = semantic_correct_fields / total_fields
             
 report = {
     "total_records": total_records,
@@ -109,6 +142,8 @@ report = {
     "total_fields": total_fields,
     "correct_fields": correct_fields,
     "field_accuracy": field_accuracy,
+    "semantic_correct_fields": semantic_correct_fields,
+    "semantic_field_accuracy": semantic_field_accuracy,
     "errors": errors
 }
 

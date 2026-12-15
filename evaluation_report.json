@@ -5,5 +5,7 @@
     "total_fields": 20,
     "correct_fields": 20,
     "field_accuracy": 1.0,
+    "semantic_correct_fields": 20,
+    "semantic_field_accuracy": 1.0,
     "errors": []
 }
