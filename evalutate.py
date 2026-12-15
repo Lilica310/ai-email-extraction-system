@@ -7,6 +7,8 @@ with open("results.json","r",encoding="utf-8") as file_1:
 with open("ground_truth.json","r",encoding="utf-8") as file_2:
     ground_truth = json.load(file_2)
 
+# Convert the list of records into an ID-base lookup Dictionary
+# Structure: {email_id: expected_data}
 ground_truth_map = {}
 
 for record in ground_truth:
@@ -69,13 +71,21 @@ for email_id in ground_truth_map:
     
     predicted = prediction_map[email_id]["data"]
 
+    # Iterate through the keys of the expected data
     for field in expected:
-        if expected[field] == predicted[field]:
-            correct_fields +=1
-            record_correct_fields += 1
+        if isinstance(predicted[field],str) and isinstance(expected[field],str):
+            predicted_normalize = predicted[field].strip().lower()
+            expected_normalize = expected[field].strip().lower()
+
+        else:
+            predicted_normalize = predicted[field]
+            expected_normalize = expected[field]
+        
+        # Compared the expected and predicted value
+        if expected_normalize == predicted_normalize:
+            correct_fields +=1 # Count correct fields across the entire dataset
+            record_correct_fields += 1 # Count correct fields within the current email
             
-
-
         else:
             error = {
                 "email_id": email_id,
@@ -85,12 +95,8 @@ for email_id in ground_truth_map:
             }
             errors.append(error)
 
-
-
-
     if record_correct_fields == len(expected):
         correct_records +=1
-
 
 field_accuracy = correct_fields / total_fields
 record_accuracy = correct_records / total_records

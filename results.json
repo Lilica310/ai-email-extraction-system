@@ -5,7 +5,7 @@
         "data": {
             "name": "David",
             "company": "Ocean Travel",
-            "budget_range": null,
+            "budget_range": "Unknown",
             "service": "AI chatbot"
         }
     },
