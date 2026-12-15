@@ -3,9 +3,20 @@
         "email_id": "EMAIL-001",
         "content": "Hi, I'm David from Ocean Travel.\n\nWe are interested in developing an AI chatbot to handle customer inquiries.\n\nCould you provide more information about your services?\n\nBest regards,\nDavid"
     },
-    null,
     {
         "email_id": "EMAIL-002",
         "content": "Hello,\n\nMy name is Sarah from BlueSky Consulting.\nWe are looking for an automated invoice processing solution with a budget of $5,000 to $8,000.\n\nBest regards,\nSarah"
+    },
+    {
+        "email_id": "EMAIL-003",
+        "content": "Hi,\n\nI'm Emma from Horizon Solutions.\n\nMy colleague James previously worked at Microsoft.\n\nWe are interested in developing an AI-powered document search system.\n\nRegards,\nEmma"
+    },
+    {
+        "email_id": "EMAIL-004",
+        "content": "Hello,\n\nThis is Daniel from Nova Retail.\n\nOur existing inventory system costs us $2,000 per month.\n\nWe would like to explore AI inventory forecasting.\nWe haven't decided on a project budget yet.\n\nBest regards,\nDaniel"
+    },
+    {
+        "email_id": "EMAIL-005",
+        "content": "Hi,\n\nI'm Olivia from GreenTech.\n\nWe originally planned to develop a customer service chatbot with a budget of $3,000.\n\nHowever, our updated requirement is automated document classification, with a budget of $5,000 to $7,000.\n\nRegards,\nOlivia"
     }
 ]

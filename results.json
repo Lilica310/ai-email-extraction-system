@@ -5,14 +5,9 @@
         "data": {
             "name": "David",
             "company": "Ocean Travel",
-            "budget_range": "Unknown",
+            "budget_range": null,
             "service": "AI chatbot"
         }
-    },
-    {
-        "email_id": null,
-        "status": "failed",
-        "data": null
     },
     {
         "email_id": "EMAIL-002",
@@ -22,6 +17,36 @@
             "company": "BlueSky Consulting",
             "budget_range": "$5,000 to $8,000",
             "service": "automated invoice processing solution"
+        }
+    },
+    {
+        "email_id": "EMAIL-003",
+        "status": "success",
+        "data": {
+            "name": "Emma",
+            "company": "Horizon Solutions",
+            "budget_range": null,
+            "service": "AI-powered document search system"
+        }
+    },
+    {
+        "email_id": "EMAIL-004",
+        "status": "success",
+        "data": {
+            "name": "Daniel",
+            "company": "Nova Retail",
+            "budget_range": null,
+            "service": "AI inventory forecasting"
+        }
+    },
+    {
+        "email_id": "EMAIL-005",
+        "status": "success",
+        "data": {
+            "name": "Olivia",
+            "company": "GreenTech",
+            "budget_range": "$5,000 to $7,000",
+            "service": "automated document classification"
         }
     }
 ]

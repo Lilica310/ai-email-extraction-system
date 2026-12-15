@@ -1,0 +1,38 @@
+{
+    "total_records": 5,
+    "correct_records": 2,
+    "record_accuracy": 0.4,
+    "total_fields": 20,
+    "correct_fields": 16,
+    "field_accuracy": 0.8,
+    "errors": [
+        {
+            "email_id": "EMAIL-001",
+            "error_type": "field_mismatch",
+            "field": "budget_range",
+            "expected": null,
+            "predicted": "Not specified"
+        },
+        {
+            "email_id": "EMAIL-001",
+            "error_type": "field_mismatch",
+            "field": "service",
+            "expected": "AI chatbot",
+            "predicted": "AI chatbot development"
+        },
+        {
+            "email_id": "EMAIL-003",
+            "error_type": "field_mismatch",
+            "field": "budget_range",
+            "expected": null,
+            "predicted": "Not specified"
+        },
+        {
+            "email_id": "EMAIL-004",
+            "error_type": "field_mismatch",
+            "field": "budget_range",
+            "expected": null,
+            "predicted": "Not decided yet"
+        }
+    ]
+}

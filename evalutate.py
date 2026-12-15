@@ -89,6 +89,7 @@ for email_id in ground_truth_map:
         else:
             error = {
                 "email_id": email_id,
+                "error_type": "field_mismatch",
                 "field": field,
                 "expected": expected[field],
                 "predicted": predicted[field]
