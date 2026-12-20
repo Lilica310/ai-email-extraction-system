@@ -127,100 +127,87 @@ def extract_email(customer_email):
     logging.error("Email extraction failed.")
     return None
 
+if __name__ == "__main__":
 
-# Read External data
-with open("emails.json","r",encoding="utf-8") as file:
-    emails = json.load(file)
-    print(type(emails))
+    # Read External data
+    with open("emails.json","r",encoding="utf-8") as file:
+        emails = json.load(file)
+        print(type(emails))
 
-# Batch processing
-results = []
-success_count = 0
-failure_count = 0   
+    # Batch processing
+    results = []
+    success_count = 0
+    failure_count = 0   
 
 
-for email in emails:
-    # First Checkpoint: check the original input
-    try:
-        validate(instance=email, schema= input_schema)
+    for email in emails:
+        # First Checkpoint: check the original input
+        try:
+            validate(instance=email, schema= input_schema)
 
-    except ValidationError as e:
-        logging.warning(f"Invalid input: {e.message}")
+        except ValidationError as e:
+            logging.warning(f"Invalid input: {e.message}")
 
-       # Safely retrieve email_id
-        if isinstance(email,dict):
-            email_id = email.get("email_id")
+        # Safely retrieve email_id
+            if isinstance(email,dict):
+                email_id = email.get("email_id")
+
+            else:
+                email_id = None
+
+            logging.info(f"Invalid email ID: {email_id}")
+
+            failure_count += 1
+
+            record = {
+                "email_id": email_id,
+                "status": "failed",
+                "data": None
+            }
+        
+            results.append(record)
+        
+            continue
+        
+        
+        #Second Checkpoint: Deal with verified email
+        email_id = email["email_id"]
+        logging.info(f"Dealing with {email_id} now...")
+        
+        result = extract_email(email["content"])
+        
+        if result is not None:
+            success_count += 1
+            status = "success"
 
         else:
-            email_id = None
-
-        logging.info(f"Invalid email ID: {email_id}")
-
-        failure_count += 1
+            failure_count += 1
+            status = "failed"
 
         record = {
-            "email_id": email_id,
-            "status": "failed",
-            "data": None
-        }
-    
+                    "email_id": email_id,
+                    "status": status,
+                    "data": result
+                }
+
         results.append(record)
-    
-        continue
-    
-    
-    #Second Checkpoint: Deal with verified email
-    email_id = email["email_id"]
-    logging.info(f"Dealing with {email_id} now...")
-    
-    result = extract_email(email["content"])
-    
-    if result is not None:
-        success_count += 1
-        status = "success"
-
-    else:
-        failure_count += 1
-        status = "failed"
-
-    record = {
-                "email_id": email_id,
-                "status": status,
-                "data": result
-            }
-
-    results.append(record)
 
 
 
-print(f"""
-    Total emails: {len(emails)}
-    Successful: {success_count}
-    Failed: {failure_count}
-    Success rate: {success_count/len(emails):.2%}
-"""
-)
+    print(f"""
+        Total emails: {len(emails)}
+        Successful: {success_count}
+        Failed: {failure_count}
+        Success rate: {success_count/len(emails):.2%}
+    """
+    )
 
 
-pprint(results,sort_dicts= False)
+    pprint(results,sort_dicts= False)
 
-with open("results.json","w",encoding="utf-8") as file:
-    json.dump(results,file,ensure_ascii=False, indent=4)
+    with open("results.json","w",encoding="utf-8") as file:
+        json.dump(results,file,ensure_ascii=False, indent=4)
 
-logging.info("Exported information successfully.")
+    logging.info("Exported information successfully.")
 
-
-
-# result_1 = extract_email(customer_email_1)
-# result_2 = extract_email(customer_email_2)
-
-# if result_1 is not None:
-#     pprint(result_1,sort_dicts=False)
-# else:
-#     print("No extracted data available.")
-
-# if result_2 is not None:
-#     pprint(result_2,sort_dicts=False)
-# else:
-#     print("No extracted data available.")
 
