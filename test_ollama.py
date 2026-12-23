@@ -112,6 +112,9 @@ def extract_email(customer_email):
         except (json.JSONDecodeError, JSONDecodeError) as e:
             logging.warning(f"JSON decode error: {e}")
 
+        except KeyError as e:
+            logging.warning(f"Missing required API response field: {e}")
+
         except ConnectionError as e:
             logging.warning(f"Connection error occurred: {e}")
 
@@ -193,12 +196,18 @@ if __name__ == "__main__":
         results.append(record)
 
 
+    if emails:
+        success_rate = f"{success_count / len(emails):.2%}"
+    
+    else:
+        success_rate = "N/A"
+        logging.warning("No emails. Success rate cannot be calculated.")
 
     print(f"""
         Total emails: {len(emails)}
         Successful: {success_count}
         Failed: {failure_count}
-        Success rate: {success_count/len(emails):.2%}
+        Success rate: {success_rate}
     """
     )
 

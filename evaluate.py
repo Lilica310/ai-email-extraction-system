@@ -1,6 +1,7 @@
 import json
 from semantic_evaluation import semantic_evaluate
 import requests
+import logging
 
 def evaluate(predictions, ground_truth):
 
@@ -71,6 +72,19 @@ def evaluate(predictions, ground_truth):
 
         # Iterate through the keys of the expected data
         for field in expected:
+            try:
+                predicted_value = predicted[field]
+            except KeyError:
+                logging.warning(f"Email {email_id}: Missing field '{field}'.")
+
+                errors.append({
+                    "email_id": email_id,
+                    "error_type": ["missing_field"],
+                    "field": field,
+                    "expected": expected[field]
+                })
+                continue
+            
             if isinstance(predicted[field],str) and isinstance(expected[field],str):
                 predicted_normalize = predicted[field].strip().lower()
                 expected_normalize = expected[field].strip().lower()
@@ -126,10 +140,22 @@ def evaluate(predictions, ground_truth):
             correct_records +=1
 
     #Calculation xP 
-    field_accuracy = correct_fields / total_fields
-    record_accuracy = correct_records / total_records
-    semantic_field_accuracy = semantic_correct_fields / total_fields
-                
+    if total_fields > 0:
+        field_accuracy = correct_fields / total_fields
+        semantic_field_accuracy = semantic_correct_fields / total_fields
+    
+    else:
+        field_accuracy = None
+        semantic_field_accuracy = None
+        logging.warning("No expected fields. Field accuracy and semantic field accuracy cannot be calculated.")
+
+    if total_records > 0:
+         record_accuracy = correct_records / total_records
+        
+    else:
+        record_accuracy = None
+        logging.warning("No records. Record accuracy cannot be calculated.")
+                    
     report = {
         "total_records": total_records,
         "correct_records": correct_records,
